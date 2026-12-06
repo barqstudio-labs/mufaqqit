@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مُفقِّط — تحويل المبالغ إلى حروف عربية</title>
+<meta name="description" content="تفقيط المبالغ بالعربية لكتابة الشيكات والفواتير والعقود: جنيه وريال ودرهم ودينار ودولار، مع صيغة قانونية «فقط … لا غير»، يعمل بدون إنترنت.">
+<meta name="theme-color" content="#14355a">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand"><span class="logo">ف</span>
+    <div><h1>مُفقِّط</h1><p>المبلغ بالحروف، جاهز للشيك والفاتورة</p></div>
+  </div>
+</header>
+
+<main>
+  <section class="card">
+    <label class="lbl" for="amount">المبلغ</label>
+    <div class="amount-row">
+      <input id="amount" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" placeholder="مثال: 1250.50">
+      <select id="currency" aria-label="العملة"></select>
+    </div>
+    <p class="hint">يقبل الأرقام العربية ٠-٩ والفاصلة العربية ٫، وعلامة الآلاف.</p>
+    <div class="examples">
+      <button class="chip" data-example="12.50" type="button">١٢٫٥٠</button>
+      <button class="chip" data-example="1250" type="button">١٢٥٠</button>
+      <button class="chip" data-example="25000" type="button">٢٥٠٠٠</button>
+      <button class="chip" data-example="1000000" type="button">مليون</button>
+    </div>
+  </section>
+
+  <section class="card opts-card">
+    <h2>الخيارات</h2>
+    <label class="op"><input type="checkbox" id="legal" checked><span>صيغة الشيكات: «فقط … لا غير»</span></label>
+    <label class="op"><input type="checkbox" id="miah"><span>استخدام «مئة» بدل «مائة»</span></label>
+    <label class="op"><input type="checkbox" id="splitHund"><span>فصل المئة عن الرقم (ثلاث مئة)</span></label>
+    <label class="op"><input type="checkbox" id="billions"><span>استخدام «بليون» بدل «مليار»</span></label>
+  </section>
+
+  <section class="card cheque" id="chequeCard">
+    <div class="cheque-head">
+      <span class="chk-title">المبلغ بالحروف</span>
+      <span class="chk-num" id="digits">—</span>
+    </div>
+    <p class="chk-line">ادفعوا مقابل هذا الشيك مبلغ</p>
+    <p class="chk-words" id="words">—</p>
+    <p class="err" id="err"></p>
+    <div class="acts">
+      <button class="primary small" id="btnCopy" type="button">نسخ النص</button>
+      <button class="ghost small" id="btnPrint" type="button">طباعة</button>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>ملاحظات</h2>
+    <ul class="notes">
+      <li>الخانة العشرية للجنيه والريال والدرهم والدولار = ٢، وللدينار الكويتي والأردني = ٣.</li>
+      <li>الناتج لا يُرسل إلى أي خادم؛ الحساب يجري على جهازك.</li>
+      <li>راجع المبلغ قبل كتابته على شيك ورقي؛ الأخطاء في الشيكات مكلفة.</li>
+    </ul>
+  </section>
+</main>
+
+<footer class="foot">
+  <span>مُفقِّط — نسخة عربية مبنية على مشروع tafqit مفتوح المصدر (رخصة MIT). التفاصيل في ملف NOTICE المرفق بالموقع.</span>
+</footer>
+<script src="tafqit.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
