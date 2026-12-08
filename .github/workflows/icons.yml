@@ -1,0 +1,53 @@
+name: icons
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'icon.svg'
+      - '.github/workflows/icons.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: icons
+  cancel-in-progress: true
+
+jobs:
+  rasterise:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Render PNG icons from icon.svg
+        run: |
+          npm i --no-save @resvg/resvg-js
+          cat > gen.mjs <<'JS'
+          import { readFileSync, writeFileSync } from 'node:fs'
+          import { Resvg } from '@resvg/resvg-js'
+          const svg = readFileSync('icon.svg', 'utf8')
+          const targets = [
+            { file: 'icon-192.png', size: 192 },
+            { file: 'icon-512.png', size: 512 },
+            { file: 'icon-180.png', size: 180, background: '#085867' },
+            { file: 'icon-maskable-512.png', size: 512, background: '#085867' },
+          ]
+          for (const t of targets) {
+            const opts = { fitTo: { mode: 'width', value: t.size } }
+            if (t.background) opts.background = t.background
+            const png = new Resvg(svg, opts).render().asPng()
+            writeFileSync(t.file, png)
+            console.log(t.file, png.length)
+          }
+          JS
+          node gen.mjs
+      - name: Commit the regenerated icons
+        run: |
+          git config user.name "icon-bot"
+          git config user.email "icon-bot@users.noreply.github.com"
+          git add icon-192.png icon-512.png icon-180.png icon-maskable-512.png
+          if git diff --staged --quiet; then echo "icons unchanged"; else git commit -m "Regenerate PNG icons from icon.svg" && git push; fi
