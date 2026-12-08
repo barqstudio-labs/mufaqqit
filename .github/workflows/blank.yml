@@ -3,6 +3,11 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
+  # The icon job commits with the built-in token, and GitHub does not start a new
+  # run for those pushes, so deploy explicitly once it finishes.
+  workflow_run:
+    workflows: ["icons"]
+    types: [completed]
 permissions:
   contents: read
   pages: write
