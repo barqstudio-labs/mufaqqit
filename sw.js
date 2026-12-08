@@ -1,4 +1,4 @@
-const CACHE = 'mufaqqit-v3';
+const CACHE = 'mufaqqit-v4';
 const ASSETS = ['./', './index.html', './tafqit.js', './app.js', './styles.css', './manifest.webmanifest', './icon.svg', './icon-192.png', './icon-512.png'];
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(ASSETS)).then(() => self.skipWaiting()));
