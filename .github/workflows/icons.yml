@@ -30,16 +30,17 @@ jobs:
           import { readFileSync, writeFileSync } from 'node:fs'
           import { Resvg } from '@resvg/resvg-js'
           const svg = readFileSync('icon.svg', 'utf8')
+          // Home-screen and maskable icons are cropped to a squircle, so drop the
+          // rounded corners and let the tile fill the whole canvas.
+          const fullBleed = svg.replace(/rx="9"/, 'rx="0"')
           const targets = [
-            { file: 'icon-192.png', size: 192 },
-            { file: 'icon-512.png', size: 512 },
-            { file: 'icon-180.png', size: 180, background: '#085867' },
-            { file: 'icon-maskable-512.png', size: 512, background: '#085867' },
+            { file: 'icon-192.png', size: 192, source: svg },
+            { file: 'icon-512.png', size: 512, source: svg },
+            { file: 'icon-180.png', size: 180, source: fullBleed },
+            { file: 'icon-maskable-512.png', size: 512, source: fullBleed },
           ]
           for (const t of targets) {
-            const opts = { fitTo: { mode: 'width', value: t.size } }
-            if (t.background) opts.background = t.background
-            const png = new Resvg(svg, opts).render().asPng()
+            const png = new Resvg(t.source, { fitTo: { mode: 'width', value: t.size } }).render().asPng()
             writeFileSync(t.file, png)
             console.log(t.file, png.length)
           }
