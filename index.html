@@ -8,6 +8,7 @@
   <meta name="theme-color" content="#085867">
   <meta name="color-scheme" content="light dark">
   <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" sizes="180x180" href="icon-180.png">
   <link rel="apple-touch-icon" href="icon-192.png">
   <style>
 /* ============================================================
@@ -1146,11 +1147,16 @@ table.data tr:last-child td {
   }
   .shell {
     display: grid;
-    grid-template-columns: var(--rail) minmax(0, 1fr);
-    align-items: start;
+    /* RTL: column 1 is the right edge, so the main column goes there and the rail sits on the left. */
+    grid-template-columns: minmax(0, 1fr) var(--rail);
+    align-items: stretch;
     min-height: 100dvh;
+    max-width: 1180px;
+    margin-inline: auto;
   }
   .rail {
+    grid-column: 2;
+    grid-row: 1;
     display: flex;
     flex-direction: column;
     gap: var(--s-6);
@@ -1159,7 +1165,7 @@ table.data tr:last-child td {
     height: 100dvh;
     padding: var(--s-6) var(--s-4) var(--s-4);
     background: var(--surface);
-    border-inline-end: 1px solid var(--line);
+    border-inline-start: 1px solid var(--line);
   }
   .topbar {
     position: static;
@@ -1229,6 +1235,10 @@ table.data tr:last-child td {
     gap: var(--s-2);
   }
   main {
+    grid-column: 1;
+    grid-row: 1;
+    justify-self: center;
+    width: 100%;
     max-width: calc(var(--col) + var(--s-16));
     padding: var(--s-8) var(--s-8) var(--s-16);
   }
